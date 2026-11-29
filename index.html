@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Belajar & Quiz PAI Kelas XI</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 32px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 20px 16px 24px;
+      text-align: center;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      max-width: 680px;
+      margin: -18px auto 16px;
+      padding: 0 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin: 12px 0 6px;
+    }
+
+    .materi-list {
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    .materi-list li {
+      margin-bottom: 8px;
+    }
+
+    .arabic-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    .arabic-text {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      line-height: 1.9;
+    }
+
+    .latin-text {
+      text-align: left;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .arti-text {
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Setup Quiz Controls */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .diff-btn {
+      padding: 11px 10px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .diff-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .preset-btn {
+      flex: 1;
+      padding: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .preset-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .num-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .info-badge {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      transition: background 0.2s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Quiz Gameplay */
+    .quiz-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-level {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .lvl-mudah { background: #dcfce7; color: #15803d; }
+    .lvl-medium { background: #fef3c7; color: #b45309; }
+    .lvl-sulit { background: #fee2e2; color: #b91c1c; }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 0.92rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .explanation-box.show {
+      display: block;
+    }
+
+    .quiz-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-secondary {
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Result Screen */
+    .result-box {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      border: 5px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .score-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .score-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .stat-item {
+      background: var(--bg);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .stat-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .stat-name {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>PAI & Budi Pekerti Kelas XI</h1>
+    <p>Rangkuman Materi & Quiz Interaktif ASAS Ganjil</p>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('quiz')">🎮 Games Quiz ABC</button>
+    <button class="tab-btn" onclick="switchTab('materi')">📖 Materi & Hafalan</button>
+  </div>
+
+  <div class="container">
+
+    <!-- ==================== TAB 1: QUIZ ==================== -->
+    <div id="tab-quiz" class="section active">
+
+      <!-- 1. Pengaturan Quiz -->
+      <div id="quiz-setup" class="card">
+        <h2>⚙️ Pengaturan Quiz</h2>
+
+        <div class="form-group">
+          <label class="form-label">1. Pilih Tingkat Kesulitan:</label>
+          <div class="diff-grid">
+            <button type="button" class="diff-btn selected" data-diff="semua" onclick="selectDifficulty('semua', this)">🌟 Semua Level (30)</button>
+            <button type="button" class="diff-btn" data-diff="mudah" onclick="selectDifficulty('mudah', this)">🟢 Mudah (10)</button>
+            <button type="button" class="diff-btn" data-diff="medium" onclick="selectDifficulty('medium', this)">🟡 Medium (10)</button>
+            <button type="button" class="diff-btn" data-diff="sulit" onclick="selectDifficulty('sulit', this)">🔴 Sulit (10)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">2. Pilih Jumlah Soal:</label>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" onclick="setQuestionCount(5, this)">5 Soal</button>
+            <button type="button" class="preset-btn selected" onclick="setQuestionCount(10, this)">10 Soal</button>
+            <button type="button" class="preset-btn" onclick="setQuestionCount(15, this)">15 Soal</button>
+            <button type="button" class="preset-btn" onclick="setQuestionCount(99, this)">Semua</button>
+          </div>
+          <div class="num-input-wrap">
+            <input type="number" id="custom-count" min="1" max="30" value="10" oninput="handleCustomInput()" />
+          </div>
+          <div class="info-badge" id="avail-info">Tersedia maksimal 30 soal untuk level yang dipilih.</div>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="startQuiz()">Mulai Quiz Sekarang 🚀</button>
+      </div>
+
+      <!-- 2. Area Bermain Quiz -->
+      <div id="quiz-play" class="card" style="display: none;">
+        <div class="quiz-top-bar">
+          <span id="q-counter">Soal 1 / 10</span>
+          <span id="q-level-badge" class="badge-level lvl-mudah">MUDAH</span>
+          <span id="q-score-live">Skor: 0</span>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="question-text" id="question-text">Memuat soal...</div>
+
+        <div class="options-list" id="options-list"></div>
+
+        <div class="explanation-box" id="explanation-box"></div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-secondary" onclick="quitQuiz()">Keluar</button>
+          <button type="button" class="btn-primary" id="next-btn" style="display: none;" onclick="nextQuestion()">Soal Berikutnya ➡️</button>
+        </div>
+      </div>
+
+      <!-- 3. Layar Hasil -->
+      <div id="quiz-result" class="card" style="display: none;">
+        <div class="result-box">
+          <h2>🎉 Quiz Selesai!</h2>
+          <p id="result-predicate" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;">Luar biasa!</p>
+
+          <div class="score-circle">
+            <span class="score-num" id="final-score">100</span>
+            <span class="score-label">NILAI AKHIR</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-val" id="stat-total">10</div>
+              <div class="stat-name">Total Soal</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" style="color: var(--success);" id="stat-correct">8</div>
+              <div class="stat-name">Benar</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" style="color: var(--danger);" id="stat-wrong">2</div>
+              <div class="stat-name">Salah</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="quitQuiz()">Main Lagi / Ubah Setting 🔄</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== TAB 2: MATERI ==================== -->
+    <div id="tab-materi" class="section">
+      <div class="card">
+        <h2>📱 1. Adab Digital & Dalil Al-Qur'an</h2>
+        <ul class="materi-list">
+          <li><strong>Q.S. Al-Hujurat Ayat 6:</strong> Perintah <em>tabayyun</em> (meneliti/memverifikasi kebenaran berita) sebelum menyebarkan informasi agar tidak menimbulkan penyesalan.</li>
+          <li><strong>Q.S. Al-Hujurat Ayat 12:</strong> Larangan berprasangka buruk (<em>su'uzhan</em>), mencari kesalahan orang lain (<em>tajassus</em>), dan menggunjing (<em>ghibah</em>) yang diibaratkan memakan daging saudara yang sudah mati.</li>
+          <li><strong>Q.S. Al-Isra' Ayat 11:</strong> Manusia cenderung bersifat tergesa-gesa. Jangan buru-buru merespons atau menyebarkan kabar viral/hoaks.</li>
+          <li><strong>Q.S. Al-Isra' Ayat 36:</strong> Larangan mengikuti sesuatu tanpa ilmu; pendengaran, penglihatan, dan hati akan dimintai pertanggungjawaban.</li>
+          <li><strong>Hadits Riwayat Tirmidzi:</strong> Hikmah adalah barang berharga orang mukmin; ambillah kebaikan/hikmah dari mana pun sumbernya selama benar.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>🕌 2. Fikih Pengurusan Jenazah</h2>
+        <ul class="materi-list">
+          <li><strong>Hukum:</strong> <em>Fardhu Kifayah</em> (memandikan, mengkafani, menyalatkan, dan menguburkan).</li>
+          <li><strong>Kain Kafan (Q.S. Al-A'raf: 31):</strong> Sederhana, bersih, putih, tidak mewah/berlebihan (<em>israf</em>). Laki-laki <strong>3 lapis</strong>, perempuan <strong>5 lapis</strong>.</li>
+          <li><strong>Salat Jenazah:</strong> Dilakukan dengan <strong>4 takbir</strong> tanpa rukuk dan sujud.</li>
+          <li><strong>Posisi Imam:</strong> Sejajar <strong>kepala</strong> (jenazah laki-laki) dan sejajar <strong>perut/tengah</strong> (jenazah perempuan).</li>
+          <li><strong>Urutan Bacaan Takbir:</strong> (1) Al-Fatihah, (2) Shalawat Nabi, (3) Doa khusus jenazah, (4) Doa penutup lalu salam.</li>
+          <li><strong>Posisi Menguburkan:</strong> Jenazah dibaringkan miring ke sebelah kanan dan menghadap kiblat.</li>
+        </ul>
+
+        <h3>🤲 Hafalan Doa Takbir Ketiga (Jenazah Laki-Laki):</h3>
+        <div class="arabic-box">
+          <div class="arabic-text">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ</div>
+          <div class="latin-text">"Allahummaghfir lahu warhamhu wa 'aafihi wa'fu 'anhu"</div>
+          <div class="arti-text">Artinya: "Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia, dan maafkanlah kesalahannya."</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== BANK SOAL (30 SOAL: 10 MUDAH, 10 MEDIUM, 10 SULIT) ====================
+    const questionBank = [
+      // --- LEVEL MUDAH (10 SOAL) ---
+      {
+        level: "mudah",
+        q: "Hukum mengurus jenazah seorang muslim bagi umat Islam yang masih hidup adalah...",
+        options: ["Fardhu 'Ain", "Fardhu Kifayah", "Sunnah Muakkad", "Mubah"],
+        answer: 1,
+        exp: "Mengurus jenazah hukumnya Fardhu Kifayah, artinya kewajiban kolektif yang gugur jika sudah dilaksanakan oleh sebagian muslim."
+      },
+      {
+        level: "mudah",
+        q: "Jumlah takbir dalam pelaksanaan salat jenazah adalah...",
+        options: ["3 kali takbir", "4 kali takbir", "5 kali takbir", "7 kali takbir"],
+        answer: 1,
+        exp: "Salat jenazah dikerjakan dengan 4 kali takbir tanpa gerakan rukuk dan sujud."
+      },
+      {
+        level: "mudah",
+        q: "Jumlah lapis kain kafan yang disunnahkan untuk jenazah laki-laki adalah...",
+        options: ["2 lapis", "3 lapis", "5 lapis", "7 lapis"],
+        answer: 1,
+        exp: "Jenazah laki-laki disunnahkan dikafani dengan 3 lapis kain putih bersih, sedangkan perempuan 5 lapis."
+      },
+      {
+        level: "mudah",
+        q: "Istilah dalam Islam untuk sikap meneliti dan memverifikasi kebenaran suatu berita sebelum menyebarkannya disebut...",
+        options: ["Tajassus", "Ghibah", "Tabayyun", "Su'uzhan"],
+        answer: 2,
+        exp: "Tabayyun berarti mengecek dan memastikan kebenaran informasi sebelum bertindak atau menyebarkannya."
+      },
+      {
+        level: "mudah",
+        q: "Dalam Q.S. Al-Hujurat ayat 12, perbuatan menggunjing (ghibah) diibaratkan seperti...",
+        options: ["Membakar kayu kering", "Memakan daging saudara sendiri yang sudah mati", "Menuangkan air ke dalam lautan", "Berjalan di kegelapan malam"],
+        answer: 1,
+        exp: "Q.S. Al-Hujurat ayat 12 mengibaratkan orang yang berghibah seperti memakan daging saudaranya yang telah mati."
+      },
+      {
+        level: "mudah",
+        q: "Saat menyalatkan jenazah laki-laki, posisi berdiri imam yang paling tepat adalah sejajar dengan...",
+        options: ["Kepala jenazah", "Perut jenazah", "Lutut jenazah", "Kaki jenazah"],
+        answer: 0,
+        exp: "Imam berdiri sejajar dengan kepala jika jenazah laki-laki, dan sejajar bagian tengah/perut jika jenazah perempuan."
+      },
+      {
+        level: "mudah",
+        q: "Bacaan yang dibaca setelah takbir pertama pada salat jenazah adalah...",
+        options: ["Shalawat Nabi", "Doa untuk jenazah", "Surah Al-Fatihah", "Doa iftitah"],
+        answer: 2,
+        exp: "Urutan salat jenazah: Takbir 1 membaca Al-Fatihah, Takbir 2 Shalawat Nabi, Takbir 3 Doa Jenazah, Takbir 4 Doa Penutup & Salam."
+      },
+      {
+        level: "mudah",
+        q: "Posisi pembaringan jenazah muslim di dalam liang lahat yang dianjurkan syariat adalah...",
+        options: ["Telentang menghadap ke atas", "Miring ke kiri menghadap kiblat", "Miring ke kanan menghadap kiblat", "Tengkurap menghadap tanah"],
+        answer: 2,
+        exp: "Jenazah dibaringkan miring ke sebelah kanan dan wajahnya dihadapkan ke arah kiblat."
+      },
+      {
+        level: "mudah",
+        q: "Kalimat istirja' yang diucapkan ketika mendengar musibah kematian sebagaimana Q.S. Al-Baqarah ayat 156 adalah...",
+        options: ["Subhanallah wabihamdihi", "Inna lillahi wa inna ilaihi raji'un", "Astaghfirullahal 'azhim", "La haula wa la quwwata illa billah"],
+        answer: 1,
+        exp: "Kalimat istirja' adalah 'Inna lillahi wa inna ilaihi raji'un' (Sesungguhnya kami milik Allah dan kepada-Nyalah kami kembali)."
+      },
+      {
+        level: "mudah",
+        q: "Perilaku mencari-cari kesalahan atau aib orang lain di media sosial dalam Islam disebut...",
+        options: ["Ta'awun", "Tabayyun", "Tajassus", "Tawadhu"],
+        answer: 2,
+        exp: "Tajassus adalah memata-matai atau mencari-cari kesalahan orang lain yang dilarang dalam Q.S. Al-Hujurat ayat 12."
+      },
+
+      // --- LEVEL MEDIUM (10 SOAL) ---
+      {
+        level: "medium",
+        q: "Surah dan ayat dalam Al-Qur'an yang secara khusus memerintahkan kita melakukan tabayyun saat menerima informasi adalah...",
+        options: ["Q.S. Al-Hujurat ayat 6", "Q.S. Al-Hujurat ayat 13", "Q.S. Al-Isra' ayat 11", "Q.S. Al-Maidah ayat 2"],
+        answer: 0,
+        exp: "Q.S. Al-Hujurat ayat 6 memerintahkan orang beriman untuk meneliti kebenaran berita yang dibawa orang fasik agar tidak menyesal."
+      },
+      {
+        level: "medium",
+        q: "Pesan utama dari Hadits Riwayat Tirmidzi mengenai hikmah dalam bermedia sosial adalah...",
+        options: ["Hanya boleh belajar dari teman dekat", "Mengambil hikmah dan kebaikan dari mana pun sumbernya berasal", "Menolak semua informasi dari internet", "Menyebarkan berita viral secepat mungkin"],
+        answer: 1,
+        exp: "Hikmah adalah barang berharga milik orang mukmin; di mana saja ia menemukannya, ia paling berhak mengambilnya selama sesuai kebenaran."
+      },
+      {
+        level: "medium",
+        q: "Dalam menyiapkan kain kafan, Q.S. Al-A'raf ayat 31 mengingatkan kita untuk menghindari sikap 'israf', yang artinya...",
+        options: ["Terlalu sederhana", "Berlebih-lebihan atau bermegah-megahan", "Terburu-buru", "Pelit dan kikir"],
+        answer: 1,
+        exp: "Israf berarti berlebih-lebihan. Kain kafan harus bersih dan layak, bukan kain mewah atau penuh aksesori berlebihan."
+      },
+      {
+        level: "medium",
+        q: "Lafal doa yang dibaca pada takbir ketiga salat jenazah khusus untuk jenazah laki-laki adalah...",
+        options: [
+          "Allahummaghfir laha warhamha wa 'aafiha wa'fu 'anha",
+          "Allahummaghfir lahu warhamhu wa 'aafihi wa'fu 'anhu",
+          "Allahumma la tahrimna ajrahu wa la taftinna ba'dahu",
+          "Rabbana atina fid-dunya hasanah"
+        ],
+        answer: 1,
+        exp: "Untuk jenazah laki-laki tunggal digunakan dhamir '-hu' (Allahummaghfir lahu warhamhu wa 'aafihi wa'fu 'anhu)."
+      },
+      {
+        level: "medium",
+        q: "Kandungan Q.S. Al-Isra' ayat 11 mengingatkan pengguna media sosial agar tidak memiliki sifat...",
+        options: ["Sabar dan tenang", "Tergesa-gesa dalam bertindak dan merespons", "Pemaaf kepada sesama", "Teliti membaca sumber"],
+        answer: 1,
+        exp: "Q.S. Al-Isra' ayat 11 menegaskan bahwa manusia bersifat tergesa-gesa, yang di era digital sering memicu penyebaran hoaks."
+      },
+      {
+        level: "medium",
+        q: "Rangkaian 5 lapis kain kafan untuk jenazah perempuan terdiri atas...",
+        options: [
+          "5 lembar kain panjang yang sama persis",
+          "Kain sarung, baju kurung, kerudung, dan 2 lembar kain pembungkus",
+          "3 lembar kain pembungkus dan 2 sorban",
+          "Kain sarung, selendang, dan 3 lembar kain pembungkus"
+        ],
+        answer: 1,
+        exp: "Jenazah perempuan disunnahkan 5 lapis: sarung (kain basahan), baju kurung, kerudung, serta 2 lembar kain penutup seluruh tubuh."
+      },
+      {
+        level: "medium",
+        q: "Ketika menyalatkan jenazah perempuan, posisi imam yang sesuai ketentuan syariat adalah berdiri sejajar dengan...",
+        options: ["Kepala jenazah", "Bahu jenazah", "Bagian tengah atau perut jenazah", "Mata kaki jenazah"],
+        answer: 2,
+        exp: "Untuk jenazah perempuan, imam berdiri sejajar dengan bagian tengah (perut/pinggul) jenazah."
+      },
+      {
+        level: "medium",
+        q: "Saat memandikan jenazah, penyiraman air yang dicampur kapur barus atau daun bidara disunnahkan dilakukan dalam hitungan...",
+        options: ["Genap (2, 4, 6 kali)", "Ganjil (3, 5, 7 kali)", "Bebas tanpa hitungan", "Cukup 1 kali saja"],
+        answer: 1,
+        exp: "Penyiraman jenazah disunnahkan dalam hitungan ganjil (3, 5, atau 7 kali) sesuai kebutuhan kebersihan jenazah."
+      },
+      {
+        level: "medium",
+        q: "Menurut Q.S. Ali 'Imran ayat 185, pelajaran terpenting dari peristiwa kematian bagi setiap manusia adalah...",
+        options: [
+          "Harta kekayaan akan dibawa ke alam kubur",
+          "Setiap yang bernyawa pasti mati dan balasan sempurna diberikan di akhirat",
+          "Kematian hanya menimpa orang yang sudah tua",
+          "Kehidupan dunia adalah tujuan akhir manusia"
+        ],
+        answer: 1,
+        exp: "Q.S. Ali 'Imran: 185 menegaskan setiap yang bernyawa pasti merasakan mati, dan pahala/balasan disempurnakan pada hari kiamat."
+      },
+      {
+        level: "medium",
+        q: "Dalam Q.S. Al-Maidah ayat 2, pengurusan jenazah di lingkungan masyarakat mencerminkan prinsip...",
+        options: ["Persaingan antarwarga", "Tolong-menolong dalam kebaikan dan ketakwaan", "Mencari pujian tetangga", "Kewajiban keluarga inti saja"],
+        answer: 1,
+        exp: "Q.S. Al-Maidah ayat 2 memerintahkan tolong-menolong dalam kebajikan (birr) dan takwa, termasuk membantu mengurus jenazah tetangga."
+      },
+
+      // --- LEVEL SULIT (10 SOAL) ---
+      {
+        level: "sulit",
+        q: "Beredar video rekayasa AI (deepfake) yang menampilkan tokoh publik berbicara kontroversial. Berdasarkan Q.S. Al-Isra' ayat 36, alasan teologis mengapa seorang pelajar dilarang langsung membagikan video tersebut adalah...",
+        options: [
+          "Agar akun media sosial tidak terkena blokir otomatis",
+          "Pendengaran, penglihatan, dan hati akan dimintai pertanggungjawaban oleh Allah",
+          "Video AI memiliki ukuran file yang terlalu besar",
+          "Supaya tidak kalah cepat dengan akun berita resmi"
+        ],
+        answer: 1,
+        exp: "Q.S. Al-Isra' ayat 36 melarang mengikuti sesuatu tanpa ilmu karena pendengaran, penglihatan, dan hati semuanya akan dimintai pertanggungjawaban."
+      },
+      {
+        level: "sulit",
+        q: "Seseorang menerima pesan berantai berisi tautan pengisian data pribadi dengan iming-iming bantuan sosial. Tindakan yang paling mencerminkan penerapan tabayyun dan pencegahan mudarat adalah...",
+        options: [
+          "Langsung mengisi data pribadi sebelum kuota habis lalu meneruskannya ke grup keluarga",
+          "Menahan diri tidak mengklik tautan, mengecek ke situs resmi instansi terkait, dan memperingatkan pengirim secara santun",
+          "Mengunggah tangkapan layar pesan tersebut sambil memaki pengirimnya di story",
+          "Mengirimkan tautan tersebut ke teman untuk diuji coba terlebih dahulu"
+        ],
+        answer: 1,
+        exp: "Tabayyun mencakup verifikasi ke sumber otoritatif sebelum bertindak agar terhindar dari penipuan (phishing) dan tidak menimpakan musibah pada orang lain."
+      },
+      {
+        level: "sulit",
+        q: "Seorang siswa menggunakan AI untuk membuat makalah lalu mengumpulkannya sebagai karya murni tanpa mengecek fakta maupun mencantumkan sumber. Dalam etika akademik Islam, tindakan ini bertentangan dengan nilai...",
+        options: [
+          "Kejujuran (shiddiq) dan amanah ilmiah",
+          "Kedermawanan (sakhawah)",
+          "Keberanian (syaja'ah)",
+          "Kesederhanaan (zuhud)"
+        ],
+        answer: 0,
+        exp: "Mengakui karya AI sepenuhnya sebagai karya pribadi tanpa verifikasi melanggar kejujuran akademik (shiddiq) serta amanah dalam menuntut ilmu."
+      },
+      {
+        level: "sulit",
+        q: "Sebuah tangkapan layar (screenshot) percakapan teman yang terpotong konteksnya viral di grup kelas dan memicu ejekan. Berdasarkan Q.S. Al-Hujurat ayat 12, kombinasi akhlak tercela yang terjadi dalam kasus ini adalah...",
+        options: [
+          "Israf, riya, dan takabur",
+          "Su'uzhan (prasangka buruk), tajassus (mengulik aib), dan ghibah",
+          "Bakhil, hasad, dan namimah",
+          "Riya, sum'ah, dan ujub"
+        ],
+        answer: 1,
+        exp: "Screenshot terpotong memicu prasangka buruk (su'uzhan), pengulikan privasi (tajassus), dan pergunjingan (ghibah) yang dilarang Q.S. Al-Hujurat: 12."
+      },
+      {
+        level: "sulit",
+        q: "Perhatikan urutan tata cara memandikan jenazah berikut:\n(1) Menyiram seluruh tubuh secara ganjil dengan air bersih/bidara\n(2) Membersihkan kotoran dan najis dari tubuh jenazah dengan lembut\n(3) Menempatkan jenazah di tempat tertutup dan menutup auratnya\n(4) Mewudhukan jenazah sebagaimana wudhu salat\n(5) Mengeringkan tubuh jenazah dengan handuk bersih\nUrutan yang runtut dan sesuai syariat adalah...",
+        options: [
+          "(3) - (2) - (4) - (1) - (5)",
+          "(3) - (4) - (2) - (1) - (5)",
+          "(2) - (3) - (1) - (4) - (5)",
+          "(3) - (1) - (2) - (4) - (5)"
+        ],
+        answer: 0,
+        exp: "Urutan syariat: siapkan tempat tertutup & tutup aurat (3), bersihkan kotoran/najis (2), wudhukan (4), siram ganjil dengan pembersih/kapur barus (1), keringkan (5)."
+      },
+      {
+        level: "sulit",
+        q: "Jika kamu terlanjur mengunggah komentar yang merendahkan orang lain di media sosial, langkah perbaikan diri yang paling tepat sesuai adab Islam adalah...",
+        options: [
+          "Mengunci akun agar tidak ada yang bisa membalas komentar tersebut",
+          "Menghapus komentar, menghentikan penyebaran, dan meminta maaf secara tulus kepada pihak terkait",
+          "Membuat alasan pembenaran di kolom komentar agar tidak terlihat salah",
+          "Menghapus aplikasi media sosial tanpa meminta maaf"
+        ],
+        answer: 1,
+        exp: "Adab memperbaiki kesalahan digital meliputi menghentikan kemudaratan (menghapus postingan/komentar) dan meminta maaf langsung kepada korban."
+      },
+      {
+        level: "sulit",
+        q: "Merekam video seseorang yang sedang mengalami musibah atau terlihat konyol di tempat umum lalu mengunggahnya demi konten viral tanpa izin termasuk pelanggaran etika digital karena...",
+        options: [
+          "Mengurangi kapasitas penyimpanan ponsel",
+          "Melanggar privasi serta menjatuhkan kehormatan dan martabat sesama manusia",
+          "Membuat algoritma media sosial menjadi lambat",
+          "Hanya boleh dilakukan oleh jurnalis televisi"
+        ],
+        answer: 1,
+        exp: "Islam sangat menjaga kehormatan (al-'irdh) dan privasi seseorang; menyebarkan aib atau kesusahan orang lain tanpa izin adalah bentuk kezaliman digital."
+      },
+      {
+        level: "sulit",
+        q: "Dalam merancang kampanye digital Islami di sekolah berdasarkan Q.S. Al-Isra' ayat 11–13, nilai utama yang harus ditekankan kepada audiens adalah...",
+        options: [
+          "Membuat judul sensasional (clickbait) agar cepat viral",
+          "Ketenangan dalam berpikir, pemanfaatan waktu secara produktif, serta kesadaran bahwa setiap amal tercatat dan dipertanggungjawabkan",
+          "Mengomentari setiap isu viral tanpa perlu membaca isi berita",
+          "Mengutamakan jumlah pengikut dibandingkan kebenaran isi konten"
+        ],
+        answer: 1,
+        exp: "Q.S. Al-Isra' 11-13 mengajarkan untuk tidak tergesa-gesa, memanfaatkan siang dan malam secara produktif, dan sadar setiap amal dicatat dalam kitab catatan amal."
+      },
+      {
+        level: "sulit",
+        q: "Manakah praktik pengurusan jenazah berikut yang KELIRU dan tidak sesuai dengan tuntunan syariat Islam?",
+        options: [
+          "Menjaga aurat jenazah tetap tertutup kain selama proses memandikan",
+          "Menyemprotkan parfum beralkohol tinggi secara berlebihan dan memakaikan perhiasan emas pada jenazah",
+          "Memperlakukan tubuh jenazah dengan lembut saat membersihkan kotoran",
+          "Memberikan kapur barus dan wewangian secukupnya pada kain kafan"
+        ],
+        answer: 1,
+        exp: "Jenazah tidak boleh dipakaikan perhiasan atau barang mewah/berlebihan (israf); kain kafan cukup bersih, sederhana, dan diberi wewangian/kapur barus."
+      },
+      {
+        level: "sulit",
+        q: "Salah satu prinsip komunikasi digital dalam Islam adalah 'Qaulan Sadida' (Q.S. Al-Ahzab: 70). Penerapan nyata Qaulan Sadida saat mengkritik kebijakan publik di media sosial adalah...",
+        options: [
+          "Menyampaikan kritik dengan kata-kata kasar agar cepat diperhatikan",
+          "Menyampaikan pendapat secara jujur, tepat sasaran, berbasis data valid, dan tetap santun",
+          "Menyindir menggunakan akun anonim agar identitas aman",
+          "Menyebarkan rumor yang belum pasti untuk menekan pihak terkait"
+        ],
+        answer: 1,
+        exp: "Qaulan Sadida berarti perkataan yang benar, jujur, lurus, dan santun—mengkritik dengan data yang valid tanpa merendahkan martabat pihak lain."
+      }
+    ];
+
+    // ==================== STATE & LOGIKA APLIKASI ====================
+    let selectedDiff = "semua";
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", (tabName === "quiz" && idx === 0) || (tabName === "materi" && idx === 1));
+      });
+      document.getElementById("tab-quiz").classList.toggle("active", tabName === "quiz");
+      document.getElementById("tab-materi").classList.toggle("active", tabName === "materi");
+    }
+
+    function getPoolByDiff(diff) {
+      if (diff === "semua") return [...questionBank];
+      return questionBank.filter(item => item.level === diff);
+    }
+
+    function selectDifficulty(diff, btnEl) {
+      selectedDiff = diff;
+      document.querySelectorAll(".diff-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+
+      const pool = getPoolByDiff(diff);
+      const maxCount = pool.length;
+      const inputEl = document.getElementById("custom-count");
+      inputEl.max = maxCount;
+
+      if (parseInt(inputEl.value, 10) > maxCount) {
+        inputEl.value = maxCount;
+      }
+      document.getElementById("avail-info").textContent = `Tersedia maksimal ${maxCount} soal untuk level yang dipilih.`;
+    }
+
+    function setQuestionCount(count, btnEl) {
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("selected"));
+      if (btnEl) btnEl.classList.add("selected");
+
+      const maxCount = getPoolByDiff(selectedDiff).length;
+      const finalVal = count > maxCount ? maxCount : count;
+      document.getElementById("custom-count").value = finalVal;
+    }
+
+    function handleCustomInput() {
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("selected"));
+      const maxCount = getPoolByDiff(selectedDiff).length;
+      const inputEl = document.getElementById("custom-count");
+      if (parseInt(inputEl.value, 10) > maxCount) {
+        inputEl.value = maxCount;
+      }
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function startQuiz() {
+      const pool = shuffleArray(getPoolByDiff(selectedDiff));
+      let count = parseInt(document.getElementById("custom-count").value, 10);
+      if (isNaN(count) || count < 1) count = 5;
+      if (count > pool.length) count = pool.length;
+
+      activeQuestions = pool.slice(0, count);
+      currentIndex = 0;
+      score = 0;
+
+      document.getElementById("quiz-setup").style.display = "none";
+      document.getElementById("quiz-result").style.display = "none";
+      document.getElementById("quiz-play").style.display = "block";
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const qObj = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+
+      document.getElementById("q-counter").textContent = `Soal ${currentIndex + 1} / ${total}`;
+      document.getElementById("q-score-live").textContent = `Benar: ${score}`;
+
+      const badge = document.getElementById("q-level-badge");
+      badge.textContent = qObj.level.toUpperCase();
+      badge.className = "badge-level lvl-" + qObj.level;
+
+      const pct = ((currentIndex) / total) * 100;
+      document.getElementById("progress-fill").style.width = pct + "%";
+
+      document.getElementById("question-text").innerText = qObj.q;
+
+      const expBox = document.getElementById("explanation-box");
+      expBox.classList.remove("show");
+      expBox.innerHTML = "";
+
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.style.display = "none";
+      nextBtn.textContent = (currentIndex === total - 1) ? "Lihat Hasil Akhir 🏆" : "Soal Berikutnya ➡️";
+
+      const optsContainer = document.getElementById("options-list");
+      optsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => checkAnswer(idx, btn);
+        optsContainer.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIdx, btnEl) {
+      if (answered) return;
+      answered = true;
+
+      const qObj = activeQuestions[currentIndex];
+      const allBtns = document.querySelectorAll(".option-btn");
+
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selectedIdx === qObj.answer) {
+        score++;
+        btnEl.classList.add("correct");
+      } else {
+        btnEl.classList.add("wrong");
+        allBtns[qObj.answer].classList.add("correct");
+      }
+
+      document.getElementById("q-score-live").textContent = `Benar: ${score}`;
+
+      const expBox = document.getElementById("explanation-box");
+      expBox.innerHTML = `<strong>💡 Pembahasan:</strong> ${qObj.exp}`;
+      expBox.classList.add("show");
+
+      document.getElementById("next-btn").style.display = "block";
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < activeQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz-play").style.display = "none";
+      document.getElementById("quiz-result").style.display = "block";
+
+      const total = activeQuestions.length;
+      const finalNilai = Math.round((score / total) * 100);
+
+      document.getElementById("final-score").textContent = finalNilai;
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-correct").textContent = score;
+      document.getElementById("stat-wrong").textContent = total - score;
+
+      let predikat = "Tetap semangat belajar! Baca lagi tab Materi ya 💪";
+      if (finalNilai >= 90) predikat = "Mumtaz! Siap tempur menghadapi ujian ASAS! 🌟";
+      else if (finalNilai >= 75) predikat = "Bagus sekali! Tinggal matangkan sedikit lagi 👍";
+
+      document.getElementById("result-predicate").textContent = predikat;
+    }
+
+    function quitQuiz() {
+      document.getElementById("quiz-play").style.display = "none";
+      document.getElementById("quiz-result").style.display = "none";
+      document.getElementById("quiz-setup").style.display = "block";
+    }
+  </script>
+</body>
+</html>
